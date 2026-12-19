@@ -1,0 +1,49 @@
+name: Update Profile Stats
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "assets/top-langs.svg"
+      - "assets/commit-stats.svg"
+  schedule:
+    # Runs daily at 02:17 UTC (07:47 IST)
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate authored-commit stats SVGs
+        env:
+          GITHUB_USERNAME: navaneeth-d
+          # Uses the optional PROFILE_STATS_TOKEN secret if set (for private repos),
+          # otherwise falls back automatically to the built-in GITHUB_TOKEN.
+          GITHUB_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || github.token }}
+          OUTPUT_DIR: assets
+        run: python3 scripts/generate_stats.py
+
+      - name: Commit updated SVGs if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/top-langs.svg assets/commit-stats.svg
+          if git diff --cached --quiet; then
+            echo "No changes to stats SVGs."
+          else
+            git commit -m "chore: update profile stats SVGs"
+            git push
+          fi

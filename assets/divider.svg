@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="6" viewBox="0 0 854 6" role="img" aria-label="Animated divider">
+  <defs>
+    <linearGradient id="track" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0" />
+      <stop offset="20%" stop-color="#7aa2f7" stop-opacity="0.28" />
+      <stop offset="50%" stop-color="#bb9af7" stop-opacity="0.35" />
+      <stop offset="80%" stop-color="#7dcfff" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#7dcfff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="pulse" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7aa2f7" stop-opacity="0" />
+      <stop offset="50%" stop-color="#7dcfff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#bb9af7" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <rect x="0" y="2" width="854" height="2" rx="1" fill="url(#track)" />
+  <rect x="-180" y="1.5" width="180" height="3" rx="1.5" fill="url(#pulse)">
+    <animate attributeName="x" from="-180" to="854" dur="3.8s" repeatCount="indefinite" />
+  </rect>
+</svg>
